@@ -25,3 +25,6 @@ jobs:
 
       - name: Build e testes
         run: sh ./mvnw -B verify
+        env:
+          TESTCONTAINERS_HUB_IMAGE_NAME_PREFIX: mirror.gcr.io/
+
