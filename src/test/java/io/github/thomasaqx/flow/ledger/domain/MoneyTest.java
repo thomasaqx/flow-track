@@ -1,4 +1,4 @@
-package io.github.thomasaqx.flow.ledger;
+package io.github.thomasaqx.flow.ledger.domain;
 
 import org.junit.jupiter.api.Test;
 
@@ -60,6 +60,13 @@ class MoneyTest {
         //Assert
         assertThat(result).isEqualTo(Money.of("6.50"));
 
+    }
+
+    @Test
+    void knowsWhenItIsPositive() {
+        assertThat(Money.of("10.00").isPositive()).isTrue();
+        assertThat(Money.of("0.00").isPositive()).isFalse();
+        assertThat(Money.of("-10.00").isPositive()).isFalse();
 
     }
 }
