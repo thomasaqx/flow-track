@@ -61,8 +61,6 @@ public class TransactionTest {
 
     }
 
-    // ---- Campos obrigatórios e descrição (ADR-009) ----
-    // Valores válidos reaproveitados: em cada teste, só UM campo está errado.
     private static final UUID ACCOUNT_ID = UUID.randomUUID();
     private static final Money AMOUNT = Money.of("55.90");
     private static final TransactionType TYPE = TransactionType.DEBIT;

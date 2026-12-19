@@ -1,6 +1,7 @@
 package io.github.thomasaqx.flow.ledger.domain;
 
 import java.time.Instant;
+import java.time.temporal.ChronoUnit;
 import java.util.Objects;
 import java.util.UUID;
 
@@ -22,17 +23,18 @@ public class Account {
 
 
     public static Account open(String name) {
-
         if (name == null || name.isBlank()) {
             throw new IllegalArgumentException("Account name cannot be null or blank");
         }
-
         if (name.length() > MAX_NAME_LENGTH) {
             throw new IllegalArgumentException("Account name cannot be longer than " + MAX_NAME_LENGTH + " characters");
         }
-
         UUID id = UUID.randomUUID();
-        Instant createdAt = Instant.now();
+        Instant createdAt = Instant.now().truncatedTo(ChronoUnit.MICROS);
+        return new Account(id, name, createdAt);
+    }
+
+    public static Account restore (UUID id, String name, Instant createdAt){
         return new Account(id, name, createdAt);
     }
 
@@ -51,12 +53,12 @@ public class Account {
     @Override
     public boolean equals(Object o) {
         if (!(o instanceof Account account)) return false;
-        return Objects.equals(id, account.id) && Objects.equals(name, account.name) && Objects.equals(createdAt, account.createdAt);
+        return Objects.equals(id, account.id);
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(id, name, createdAt);
+        return Objects.hash(id);
     }
 
 }

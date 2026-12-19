@@ -2,11 +2,13 @@ package io.github.thomasaqx.flow.ledger.domain;
 
 import org.junit.jupiter.api.Test;
 
+import java.time.Instant;
 import java.util.HashSet;
 import java.util.Set;
+import java.util.UUID;
 
 import static org.assertj.core.api.Assertions.assertThat;
-import static org.assertj.core.api.AssertionsForClassTypes.assertThatThrownBy;
+import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
 public class AccountTest {
 
@@ -59,6 +61,34 @@ public class AccountTest {
         assertThat(AcccountSet.size()).isEqualTo(2);
     }
 
+    @Test
+    void restoreKeepsIdNameAndCreatedAt() {
+        UUID id = UUID.randomUUID();
+        Instant createdAt = Instant.parse("2026-12-01T10:00:00Z");
+
+        Account account = Account.restore(id, "Nubank", createdAt);
+
+        assertThat(account.getId()).isEqualTo(id);
+        assertThat(account.getName()).isEqualTo("Nubank");
+        assertThat(account.getCreatedAt()).isEqualTo(createdAt);
+    }
+
+    @Test
+    void sameAccountLoadedTwiceIsEqual() {
+        Account opened = Account.open("Nubank");
+
+        Account loaded = Account.restore(opened.getId(), opened.getName(), opened.getCreatedAt());
+
+        assertThat(loaded).isEqualTo(opened);
+        assertThat(loaded.hashCode()).isEqualTo(opened.hashCode());
+    }
+
+    @Test
+    void accountsWithSameIdAreEqualEvenIfNameChanged() {
+        Account opened = Account.open("Nubank");
+
+        Account renamed = Account.restore(opened.getId(), "Nubank PJ", opened.getCreatedAt());
+
+        assertThat(renamed).isEqualTo(opened);
+    }
 }
-
-
