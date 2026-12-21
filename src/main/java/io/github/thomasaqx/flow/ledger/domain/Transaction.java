@@ -1,6 +1,7 @@
 package io.github.thomasaqx.flow.ledger.domain;
 
 import java.time.LocalDate;
+import java.util.Objects;
 import java.util.UUID;
 
 public class Transaction {
@@ -42,6 +43,11 @@ public class Transaction {
         return new Transaction(id, accountId, amount, type, occurredAt, description);
     }
 
+    public static Transaction restore(UUID id, UUID accountId, Money amount, TransactionType type, LocalDate occurredAt, String description) {
+        return new Transaction(id, accountId, amount, type, occurredAt, description);
+    }
+
+
     public UUID getId() {
         return id;
     }
@@ -64,5 +70,16 @@ public class Transaction {
 
     public String getDescription() {
         return description;
+    }
+
+    @Override
+    public boolean equals(Object o) {
+        if (!(o instanceof Transaction that)) return false;
+        return Objects.equals(id, that.id);
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hashCode(id);
     }
 }

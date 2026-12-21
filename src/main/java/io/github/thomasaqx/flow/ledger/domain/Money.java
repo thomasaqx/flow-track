@@ -14,7 +14,7 @@ public record Money(BigDecimal amount) {
         return new Money(new BigDecimal(value));
     }
 
-    // Value Object It is immutable: plus returns a new Money
+    // Value Object: it is immutable, so plus returns a new Money
     public Money plus(Money other) {
         return new Money(this.amount.add(other.amount));
     }
