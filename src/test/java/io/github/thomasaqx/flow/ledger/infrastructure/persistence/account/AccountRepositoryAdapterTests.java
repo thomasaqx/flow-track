@@ -1,4 +1,4 @@
-package io.github.thomasaqx.flow.ledger.infrastructure.persistence;
+package io.github.thomasaqx.flow.ledger.infrastructure.persistence.account;
 
 import io.github.thomasaqx.flow.TestcontainersConfiguration;
 import io.github.thomasaqx.flow.ledger.domain.Account;

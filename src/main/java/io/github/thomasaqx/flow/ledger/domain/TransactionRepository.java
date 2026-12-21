@@ -3,7 +3,7 @@ package io.github.thomasaqx.flow.ledger.domain;
 import java.util.Optional;
 import java.util.UUID;
 
-// Defindo comportamento do domínio de transação
+// Port: defines the transaction domain behavior
 public interface TransactionRepository {
 
     void save (Transaction transaction);

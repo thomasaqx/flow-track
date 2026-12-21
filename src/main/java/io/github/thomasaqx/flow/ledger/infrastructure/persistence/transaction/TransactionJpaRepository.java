@@ -1,4 +1,4 @@
-package io.github.thomasaqx.flow.ledger.infrastructure.persistence;
+package io.github.thomasaqx.flow.ledger.infrastructure.persistence.transaction;
 
 import org.springframework.data.jpa.repository.JpaRepository;
 

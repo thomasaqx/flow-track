@@ -1,4 +1,4 @@
-package io.github.thomasaqx.flow.ledger.infrastructure.persistence;
+package io.github.thomasaqx.flow.ledger.infrastructure.persistence.account;
 
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
