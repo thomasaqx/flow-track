@@ -1,9 +1,10 @@
 package io.github.thomasaqx.flow.ledger.infrastructure.persistence.account;
 
-import io.github.thomasaqx.flow.ledger.domain.Account;
-import io.github.thomasaqx.flow.ledger.domain.AccountRepository;
+import io.github.thomasaqx.flow.ledger.domain.account.Account;
+import io.github.thomasaqx.flow.ledger.domain.account.AccountRepository;
 import org.springframework.stereotype.Repository;
 
+import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
 
@@ -26,5 +27,11 @@ public class AccountRepositoryAdapter implements AccountRepository {
     public Optional<Account> findById(UUID id) {
         return jpa.findById(id)
                 .map(e -> Account.restore(e.getId(), e.getName(), e.getCreatedAt()));
+    }
+
+    @Override
+    public List<Account> findAll() {
+        return jpa.findAll()
+                .stream().map(e -> Account.restore(e.getId(), e.getName(), e.getCreatedAt())).toList();
     }
 }

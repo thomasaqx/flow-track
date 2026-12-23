@@ -1,5 +1,6 @@
 package io.github.thomasaqx.flow.ledger.domain;
 
+import io.github.thomasaqx.flow.ledger.domain.account.Account;
 import org.junit.jupiter.api.Test;
 
 import java.time.Instant;

@@ -6,6 +6,9 @@ import java.math.RoundingMode;
 public record Money(BigDecimal amount) {
 
     public Money {
+        if (amount == null) {
+            throw new IllegalArgumentException("Amount is required");
+        }
         amount = amount.setScale(2, RoundingMode.HALF_EVEN);
     }
 

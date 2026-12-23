@@ -1,6 +1,6 @@
 package io.github.thomasaqx.flow.ledger.infrastructure.persistence.transaction;
 
-import io.github.thomasaqx.flow.ledger.domain.TransactionType;
+import io.github.thomasaqx.flow.ledger.domain.transaction.TransactionType;
 import jakarta.persistence.*;
 
 import java.math.BigDecimal;

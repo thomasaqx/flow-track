@@ -1,4 +1,4 @@
-package io.github.thomasaqx.flow.ledger.domain;
+package io.github.thomasaqx.flow.ledger.domain.account;
 
 import java.time.Instant;
 import java.time.temporal.ChronoUnit;
