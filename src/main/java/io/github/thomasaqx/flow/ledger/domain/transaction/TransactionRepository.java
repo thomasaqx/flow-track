@@ -1,4 +1,4 @@
-package io.github.thomasaqx.flow.ledger.domain;
+package io.github.thomasaqx.flow.ledger.domain.transaction;
 
 import java.util.Optional;
 import java.util.UUID;

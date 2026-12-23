@@ -1,5 +1,7 @@
 package io.github.thomasaqx.flow.ledger.domain;
 
+import io.github.thomasaqx.flow.ledger.domain.transaction.Transaction;
+import io.github.thomasaqx.flow.ledger.domain.transaction.TransactionType;
 import org.junit.jupiter.api.Test;
 
 import java.time.LocalDate;

@@ -1,8 +1,8 @@
 package io.github.thomasaqx.flow.ledger.infrastructure.persistence.account;
 
 import io.github.thomasaqx.flow.TestcontainersConfiguration;
-import io.github.thomasaqx.flow.ledger.domain.Account;
-import io.github.thomasaqx.flow.ledger.domain.AccountRepository;
+import io.github.thomasaqx.flow.ledger.domain.account.Account;
+import io.github.thomasaqx.flow.ledger.domain.account.AccountRepository;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;

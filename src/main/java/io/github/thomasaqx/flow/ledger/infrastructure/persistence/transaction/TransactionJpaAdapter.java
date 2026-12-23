@@ -1,8 +1,8 @@
 package io.github.thomasaqx.flow.ledger.infrastructure.persistence.transaction;
 
 import io.github.thomasaqx.flow.ledger.domain.Money;
-import io.github.thomasaqx.flow.ledger.domain.Transaction;
-import io.github.thomasaqx.flow.ledger.domain.TransactionRepository;
+import io.github.thomasaqx.flow.ledger.domain.transaction.Transaction;
+import io.github.thomasaqx.flow.ledger.domain.transaction.TransactionRepository;
 import org.springframework.stereotype.Repository;
 
 import java.util.Optional;

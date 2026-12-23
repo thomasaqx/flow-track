@@ -1,12 +1,12 @@
 package io.github.thomasaqx.flow.ledger.infrastructure.persistence.transaction;
 
 import io.github.thomasaqx.flow.TestcontainersConfiguration;
-import io.github.thomasaqx.flow.ledger.domain.Account;
-import io.github.thomasaqx.flow.ledger.domain.AccountRepository;
+import io.github.thomasaqx.flow.ledger.domain.account.Account;
+import io.github.thomasaqx.flow.ledger.domain.account.AccountRepository;
 import io.github.thomasaqx.flow.ledger.domain.Money;
-import io.github.thomasaqx.flow.ledger.domain.Transaction;
-import io.github.thomasaqx.flow.ledger.domain.TransactionRepository;
-import io.github.thomasaqx.flow.ledger.domain.TransactionType;
+import io.github.thomasaqx.flow.ledger.domain.transaction.Transaction;
+import io.github.thomasaqx.flow.ledger.domain.transaction.TransactionRepository;
+import io.github.thomasaqx.flow.ledger.domain.transaction.TransactionType;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;

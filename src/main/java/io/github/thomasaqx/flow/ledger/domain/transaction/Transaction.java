@@ -1,4 +1,6 @@
-package io.github.thomasaqx.flow.ledger.domain;
+package io.github.thomasaqx.flow.ledger.domain.transaction;
+
+import io.github.thomasaqx.flow.ledger.domain.Money;
 
 import java.time.LocalDate;
 import java.util.Objects;
