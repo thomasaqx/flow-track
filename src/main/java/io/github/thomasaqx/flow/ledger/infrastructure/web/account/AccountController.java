@@ -22,22 +22,22 @@ public class AccountController {
 
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
-    public AccountResponse open(@RequestBody OpenAccountRequest request) {
-        var account = openAccount.execute(request.name());
-        return new AccountResponse(account.getId(), account.getName(), account.getCreatedAt());
+    public AccountResponseDTO open(@RequestBody OpenAccountRequestDTO requestDTO) {
+        var account = openAccount.execute(requestDTO.name());
+        return new AccountResponseDTO(account.getId(), account.getName(), account.getCreatedAt());
     }
 
     @GetMapping("/{id}")
-    public AccountResponse find(@PathVariable UUID id) {
+    public AccountResponseDTO find(@PathVariable UUID id) {
         var account = findAccount.execute(id);
-        return new AccountResponse(account.getId(), account.getName(), account.getCreatedAt());
+        return new AccountResponseDTO(account.getId(), account.getName(), account.getCreatedAt());
     }
 
     @GetMapping
-    public ResponseEntity<List<AccountResponse>> findAll() {
-        List<AccountResponse> response = findAccount.executeList()
+    public ResponseEntity<List<AccountResponseDTO>> findAll() {
+        List<AccountResponseDTO> response = findAccount.executeList()
                 .stream()
-                .map(account -> new AccountResponse(account.getId(), account.getName(), account.getCreatedAt()))
+                .map(account -> new AccountResponseDTO(account.getId(), account.getName(), account.getCreatedAt()))
                 .toList();
         return ResponseEntity.ok(response);
     }
