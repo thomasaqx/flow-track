@@ -1,7 +1,8 @@
 package io.github.thomasaqx.flow.ledger.infrastructure.web.account;
 
-import io.github.thomasaqx.flow.ledger.application.FindAccount;
-import io.github.thomasaqx.flow.ledger.application.OpenAccount;
+import io.github.thomasaqx.flow.ledger.application.account.DeleteAccount;
+import io.github.thomasaqx.flow.ledger.application.account.FindAccount;
+import io.github.thomasaqx.flow.ledger.application.account.OpenAccount;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -14,10 +15,12 @@ import java.util.UUID;
 public class AccountController {
     private final OpenAccount openAccount;
     private final FindAccount findAccount;
+    private final DeleteAccount deleteAccount;
 
-    public AccountController(OpenAccount openAccount, FindAccount findAccount) {
+    public AccountController(OpenAccount openAccount, FindAccount findAccount, DeleteAccount deleteAccount) {
         this.openAccount = openAccount;
         this.findAccount = findAccount;
+        this.deleteAccount = deleteAccount;
     }
 
     @PostMapping
@@ -40,5 +43,12 @@ public class AccountController {
                 .map(account -> new AccountResponseDTO(account.getId(), account.getName(), account.getCreatedAt()))
                 .toList();
         return ResponseEntity.ok(response);
+    }
+
+    @DeleteMapping("/{id}")
+    public AccountResponseDTO delete(@PathVariable UUID id){
+        var account = findAccount.execute(id);
+        deleteAccount.execute(account.getId());
+        return new AccountResponseDTO(account.getId(), account.getName(), account.getCreatedAt());
     }
 }

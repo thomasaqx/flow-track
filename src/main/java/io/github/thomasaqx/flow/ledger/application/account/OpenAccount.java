@@ -1,4 +1,4 @@
-package io.github.thomasaqx.flow.ledger.application;
+package io.github.thomasaqx.flow.ledger.application.account;
 
 import io.github.thomasaqx.flow.ledger.domain.account.Account;
 import io.github.thomasaqx.flow.ledger.domain.account.AccountRepository;

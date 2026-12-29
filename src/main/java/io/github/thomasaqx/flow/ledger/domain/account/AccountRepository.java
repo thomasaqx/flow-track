@@ -13,4 +13,6 @@ public interface AccountRepository {
 
     List<Account> findAll();
 
+    void deleteById(UUID id);
+
 }

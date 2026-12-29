@@ -1,5 +1,6 @@
 package io.github.thomasaqx.flow.ledger.infrastructure.web;
 
+import io.github.thomasaqx.flow.ledger.domain.account.AccountHasTransactionsException;
 import io.github.thomasaqx.flow.ledger.domain.account.AccountNotFoundException;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ProblemDetail;
@@ -17,5 +18,10 @@ public class ApiExceptionHandler {
     @ExceptionHandler(IllegalArgumentException.class)
     public ProblemDetail handleInvalid(IllegalArgumentException e) {
         return ProblemDetail.forStatusAndDetail(HttpStatus.BAD_REQUEST, e.getMessage());
+    }
+
+    @ExceptionHandler(AccountHasTransactionsException.class)
+    public ProblemDetail handleConflict(AccountHasTransactionsException e){
+        return ProblemDetail.forStatusAndDetail(HttpStatus.CONFLICT, e.getMessage());
     }
 }

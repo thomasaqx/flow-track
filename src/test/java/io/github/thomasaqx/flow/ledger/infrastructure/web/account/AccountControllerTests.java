@@ -1,7 +1,7 @@
 package io.github.thomasaqx.flow.ledger.infrastructure.web.account;
 
 import io.github.thomasaqx.flow.TestcontainersConfiguration;
-import io.github.thomasaqx.flow.ledger.application.OpenAccount;
+import io.github.thomasaqx.flow.ledger.application.account.OpenAccount;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
@@ -13,6 +13,7 @@ import org.springframework.test.web.servlet.MockMvc;
 import java.util.UUID;
 
 import static org.hamcrest.Matchers.hasItem;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.delete;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
@@ -76,5 +77,34 @@ class AccountControllerTests {
                         .content("{\"name\": \"   \"}"))
                 .andExpect(status().isBadRequest())
                 .andExpect(jsonPath("$.status").value(400));
+    }
+
+    @Test
+    void deletesAnAccount() throws Exception {
+        var account = openAccount.execute("Nubank");
+
+        mockMvc.perform(delete("/accounts/{id}", account.getId()))
+                .andExpect(status().is2xxSuccessful());
+
+        mockMvc.perform(get("/accounts/{id}", account.getId()))
+                .andExpect(status().isNotFound());
+    }
+
+    @Test
+    void returnsNotFoundWhenDeletingAnAccountThatDoesNotExist() throws Exception {
+        mockMvc.perform(delete("/accounts/{id}", UUID.randomUUID()))
+                .andExpect(status().isNotFound());
+    }
+
+    @Test
+    void refusesToDeleteAnAccountWithTransactions() throws Exception {
+        var account = openAccount.execute("Nubank");
+        mockMvc.perform(post("/accounts/{id}/transactions", account.getId())
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content("{\"amount\": 55.90, \"type\": \"DEBIT\", \"occurredAt\": \"2026-12-20\"}"))
+                .andExpect(status().isCreated());
+
+        mockMvc.perform(delete("/accounts/{id}", account.getId()))
+                .andExpect(status().isConflict());
     }
 }

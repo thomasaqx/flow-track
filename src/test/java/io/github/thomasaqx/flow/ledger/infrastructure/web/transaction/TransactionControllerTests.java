@@ -2,7 +2,7 @@ package io.github.thomasaqx.flow.ledger.infrastructure.web.transaction;
 
 import com.jayway.jsonpath.JsonPath;
 import io.github.thomasaqx.flow.TestcontainersConfiguration;
-import io.github.thomasaqx.flow.ledger.application.OpenAccount;
+import io.github.thomasaqx.flow.ledger.application.account.OpenAccount;
 import io.github.thomasaqx.flow.ledger.domain.transaction.TransactionRepository;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;

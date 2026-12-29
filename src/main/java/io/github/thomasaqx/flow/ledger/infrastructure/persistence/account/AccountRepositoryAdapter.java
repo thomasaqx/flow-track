@@ -34,4 +34,9 @@ public class AccountRepositoryAdapter implements AccountRepository {
         return jpa.findAll()
                 .stream().map(e -> Account.restore(e.getId(), e.getName(), e.getCreatedAt())).toList();
     }
+
+    @Override
+    public void deleteById(UUID id) {
+        jpa.deleteById(id);
+    }
 }
