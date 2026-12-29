@@ -1,7 +1,7 @@
 package io.github.thomasaqx.flow.ledger.infrastructure.web.transaction;
 
 
-import io.github.thomasaqx.flow.ledger.application.CreateTransaction;
+import io.github.thomasaqx.flow.ledger.application.transaction.CreateTransaction;
 import io.github.thomasaqx.flow.ledger.domain.Money;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;

@@ -9,4 +9,6 @@ public interface TransactionRepository {
     void save (Transaction transaction);
 
     Optional<Transaction> findById(UUID id);
+
+    boolean existsByAccountId(UUID accountId);
 }

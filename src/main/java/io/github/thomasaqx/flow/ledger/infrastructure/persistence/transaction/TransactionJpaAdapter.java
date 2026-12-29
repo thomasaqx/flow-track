@@ -30,4 +30,9 @@ public class TransactionJpaAdapter implements TransactionRepository {
         return jpa.findById(id)
                 .map(e -> Transaction.restore(e.getId(), e.getAccountId(), Money.of(e.getAmount().toPlainString()), e.getType(), e.getOccurredAt(), e.getDescription()));
     }
+
+    @Override
+    public boolean existsByAccountId(UUID accountId) {
+        return jpa.existsByAccountId(accountId);
+    }
 }

@@ -1,5 +1,6 @@
-package io.github.thomasaqx.flow.ledger.application;
+package io.github.thomasaqx.flow.ledger.application.transaction;
 
+import io.github.thomasaqx.flow.ledger.application.account.FindAccount;
 import io.github.thomasaqx.flow.ledger.domain.Money;
 import io.github.thomasaqx.flow.ledger.domain.transaction.Transaction;
 import io.github.thomasaqx.flow.ledger.domain.transaction.TransactionRepository;
