@@ -3,8 +3,6 @@ package io.github.thomasaqx.flow.importing.infrastructure.parser;
 import io.github.thomasaqx.flow.importing.domain.InvalidStatementException;
 import io.github.thomasaqx.flow.importing.domain.StatementLine;
 import io.github.thomasaqx.flow.importing.domain.StatementParser;
-import org.aspectj.apache.bcel.classfile.LineNumber;
-
 import java.io.BufferedReader;
 import java.io.InputStream;
 import java.io.InputStreamReader;
@@ -47,5 +45,4 @@ public class ItauCsvParser implements StatementParser {
         BigDecimal value = new BigDecimal(columns[2].replace(".", "").replace(",", "."));
         return new StatementLine(date, description, value);
     }
-
 }
